@@ -715,6 +715,207 @@ main>section:not(.hero){--e:0;translate:0 calc(var(--e) * -60px);scale:calc(1 - 
   .vit-stage:hover .vc:not(:hover){opacity:1;filter:none}
 }
 @media(prefers-reduced-motion:reduce){.js .vit .vc{opacity:1;translate:none;rotate:none}.vit-glow,.vc-f::before{animation:none}}
+/* ---------- notificações flutuando ao redor da Bianca ---------- */
+.sobre .fig>div{position:relative}
+.ntf{position:absolute;inset:0;z-index:3;pointer-events:none}
+.nt{position:absolute;display:flex;align-items:center;gap:11px;width:max-content;max-width:250px;padding:11px 15px 11px 11px;border-radius:18px;
+  background:color-mix(in srgb,#1d130e 72%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);
+  border:1px solid color-mix(in srgb,var(--ouro) 30%,transparent);box-shadow:0 18px 40px -18px rgba(0,0,0,.85);color:#F3ECE2;
+  opacity:0;translate:0 26px;scale:.9;transition:opacity .8s var(--ease),translate 1s var(--spring),scale 1s var(--spring);transition-delay:calc(.9s + var(--k) * .28s)}
+.nt-i{flex:0 0 34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#2a1d14;background:var(--gold)}
+.nt-i svg{width:12px;height:13px}
+.nt-b{display:flex;flex-direction:column;gap:2px;min-width:0}
+.nt-h{display:flex;align-items:baseline;gap:8px;font-size:11px;letter-spacing:.04em}
+.nt-h b{font-weight:700;color:var(--ouro)}
+.nt-h i{font-style:normal;color:#BFB3A6}
+.nt-t{font-size:13.5px;line-height:1.3}
+.sobre.vis .nt{opacity:1;translate:0 0;scale:1}
+.nt>*{animation:ntf 6s ease-in-out infinite alternate;animation-delay:calc(var(--k) * -1.3s)}
+.nt{animation:ntb 7s ease-in-out infinite alternate;animation-delay:calc(var(--k) * -1.7s)}
+@keyframes ntb{from{transform:translateY(-7px) rotate(-1deg)}to{transform:translateY(7px) rotate(1deg)}}
+@keyframes ntf{to{filter:brightness(1.06)}}
+/* posições: sempre fora do rosto (rosto fica no centro-alto da foto) */
+.nt.n1{top:6%;right:-4%}
+.nt.n2{top:28%;left:-6%}
+.nt.n3{top:50%;right:-2%}
+.nt.n4{top:68%;left:-4%}
+.nt.n5{top:84%;right:4%}
+@media(max-width:1100px){.nt{max-width:210px}.nt.n1{right:-6%}.nt.n2{left:-4%}.nt.n4{left:-2%}}
+@media(max-width:860px){
+  .nt{max-width:180px;padding:8px 11px 8px 8px;gap:8px;border-radius:14px}
+  .nt-i{flex-basis:26px;height:26px;border-radius:8px}.nt-t{font-size:12px}.nt-h{font-size:10px}
+  .nt.n1,.nt.n2{display:none}
+  .nt.n3{top:48%;right:-2%}.nt.n4{top:66%;left:-2%}.nt.n5{top:84%;right:2%}
+}
+@media(prefers-reduced-motion:reduce){.nt,.nt>*{animation:none}.nt{opacity:1;translate:none;scale:1}}
+/* ---------- elementos de edição em vidro (glassmorphism) ---------- */
+.gls{position:absolute;inset:0;z-index:2;pointer-events:none}
+.gl{position:absolute;display:flex;align-items:center;gap:8px;padding:12px;border-radius:18px;color:#F3ECE2;
+  background:linear-gradient(135deg,rgba(255,248,236,.16),rgba(255,248,236,.04));-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);
+  border:1px solid rgba(255,248,236,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 16px 36px -16px rgba(0,0,0,.7);
+  font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:0;scale:.6;transition:opacity .9s var(--ease),scale 1.1s var(--spring);transition-delay:calc(.5s + var(--k) * .18s);
+  animation:glf 9s ease-in-out infinite alternate;animation-delay:calc(var(--k) * -2.1s)}
+.sobre.vis .gl{opacity:1;scale:1}
+@keyframes glf{0%{transform:translate(0,-8px) rotate(-4deg)}100%{transform:translate(6px,8px) rotate(4deg)}}
+.gl svg{width:22px;height:22px;fill:none;stroke:var(--ouro);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.gl svg .f{fill:var(--ouro);stroke:none}
+.gl.g2{border-radius:50%;padding:16px}.gl.g2 svg{width:26px;height:26px}
+.gl.g3 svg{width:14px;height:14px;fill:var(--ouro)}
+.wv{display:flex;align-items:center;gap:3px;height:26px}
+.wv b{width:3px;height:calc(var(--h) * 1%);border-radius:2px;background:var(--ouro);animation:wv 1.2s ease-in-out infinite alternate;animation-delay:calc(var(--h) * -20ms)}
+@keyframes wv{to{scale:1 .45}}
+.tl{position:relative;display:flex;gap:4px;width:150px;height:22px}
+.tl b{height:100%;width:var(--w);border-radius:5px;background:linear-gradient(180deg,color-mix(in srgb,var(--ouro) 70%,transparent),color-mix(in srgb,var(--ouro) 35%,transparent))}
+.tl b:nth-child(2){background:rgba(255,248,236,.28)}
+.tl em{position:absolute;top:-6px;bottom:-6px;width:2px;background:#fff8ec;border-radius:1px;left:0;animation:ph 4s linear infinite}
+@keyframes ph{to{left:100%}}
+.rec{width:9px;height:9px;border-radius:50%;background:#e0483e;box-shadow:0 0 0 4px rgba(224,72,62,.2);animation:rec 1.2s steps(2) infinite}
+@keyframes rec{50%{opacity:.2}}
+/* fora do rosto */
+.gl.g1{top:0;left:4%}
+.gl.g2{top:46%;left:2%}
+.gl.g3{top:30%;right:0}
+.gl.g4{top:62%;right:6%}
+.gl.g5{top:92%;left:10%}
+.gl.g6{top:-7%;right:18%}
+@media(max-width:860px){.gl{padding:9px;border-radius:14px}.gl.g3,.gl.g6{display:none}.tl{width:110px}}
+@media(prefers-reduced-motion:reduce){.gl,.wv b,.tl em,.rec{animation:none}.gl{opacity:1;scale:1}}
+/* notificações menores e mais sutis */
+.nt{max-width:185px;gap:8px;padding:7px 11px 7px 7px;border-radius:13px;background:color-mix(in srgb,#1d130e 45%,transparent);border-color:color-mix(in srgb,var(--ouro) 16%,transparent);box-shadow:0 10px 24px -14px rgba(0,0,0,.6)}
+.sobre.vis .nt{opacity:.82}
+.nt-i{flex-basis:22px;height:22px;border-radius:7px;background:color-mix(in srgb,var(--ouro) 75%,transparent)}
+.nt-i svg{width:8px;height:9px}
+.nt-h{font-size:9.5px;gap:6px}
+.nt-t{font-size:11.5px;line-height:1.25}
+@keyframes ntb{from{transform:translateY(-4px)}to{transform:translateY(4px)}}
+@media(max-width:860px){.nt{max-width:150px;padding:6px 9px 6px 6px}.nt-i{flex-basis:20px;height:20px}.nt-t{font-size:10.5px}.nt-h{font-size:9px}}
+/* notificações e vidros espalhados pela seção inteira */
+.sobre>.gls{z-index:1}.sobre>.ntf{z-index:3}
+.sobre>.ntf .nt.n1{top:7%;right:7%;left:auto}
+.sobre>.ntf .nt.n2{top:34%;left:2.5%;right:auto}
+.sobre>.ntf .nt.n3{top:86%;right:9%;left:auto}
+.sobre>.ntf .nt.n4{top:70%;left:43%;right:auto}
+.sobre>.ntf .nt.n5{top:93%;left:16%;right:auto}
+.sobre>.gls .gl.g1{top:4%;left:24%;right:auto}
+.sobre>.gls .gl.g2{top:54%;left:1.5%;right:auto}
+.sobre>.gls .gl.g3{top:22%;right:2.5%;left:auto}
+.sobre>.gls .gl.g4{top:56%;left:45%;right:auto}
+.sobre>.gls .gl.g5{top:95%;right:32%;left:auto}
+.sobre>.gls .gl.g6{top:5%;right:34%;left:auto}
+@media(max-width:860px){
+  .sobre>.ntf .nt.n3{top:3%;right:4%}
+  .sobre>.ntf .nt.n4{top:42%;left:4%}
+  .sobre>.ntf .nt.n5{top:95%;left:auto;right:4%}
+  .sobre>.gls .gl.g1{top:3%;left:4%}
+  .sobre>.gls .gl.g2{top:30%;left:auto;right:4%}
+  .sobre>.gls .gl.g4{top:50%;left:auto;right:6%}
+  .sobre>.gls .gl.g5{top:96%;right:auto;left:4%}
+}
+/* menos elementos + profundidade: alguns lá no fundo, desfocados */
+.sobre.vis .gl.fd,.sobre.vis .nt.fd{scale:.72;opacity:.45}
+.gl.fd,.nt.fd{filter:blur(2.6px)}
+.gl.fd{z-index:0}
+@media(max-width:860px){.sobre>.ntf .nt.n1{display:flex}.sobre>.ntf .nt.n2{display:none}}
+/* abertura: só a foto da Bianca; texto e menu surgem com o scroll */
+:root{--ip:0}
+.js .top{opacity:clamp(0,calc((var(--ip) - .35) * 2.6),1)}
+.js .top:focus-within{opacity:1}
+.js.intro .top{pointer-events:none}
+.js .hero{min-height:100svh;margin-top:calc(-1 * var(--hh,80px))}
+.js .top{background:transparent!important;box-shadow:none!important}
+.js .hero .txt>*{opacity:clamp(0,calc((var(--ip) - var(--s,0)) * 3),1);filter:blur(calc((1 - clamp(0,calc((var(--ip) - var(--s,0)) * 3),1)) * 10px))}
+.js .hero .txt>.eyb{--s:0}
+.js .hero .txt>h1{--s:.08}
+.js .hero .txt>p{--s:.2}
+.js .hero .txt>.acts{--s:.3}
+.js.intro .hero .txt{pointer-events:none}
+.js .hero .txt:focus-within>*{opacity:1;filter:none}
+.js .hero::after{opacity:clamp(.35,var(--ip),1)}
+.scroll-cue{position:absolute;left:50%;bottom:28px;z-index:4;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:10px;color:color-mix(in srgb,var(--perola) 80%,transparent);font-size:11px;letter-spacing:.22em;text-transform:uppercase;opacity:calc(1 - var(--ip) * 3);pointer-events:none}
+.scroll-cue i{width:1px;height:42px;background:linear-gradient(var(--ouro),transparent);transform-origin:top;animation:cue 1.8s var(--ease) infinite}
+@keyframes cue{0%{scale:1 0}50%{scale:1 1}100%{scale:1 1;opacity:0}}
+@media(prefers-reduced-motion:reduce){:root{--ip:1!important}.scroll-cue{display:none}}
+.js .hf::before{opacity:calc(.3 + var(--ip) * .7)}
+/* abertura: frase em destaque + CTA sobre a foto */
+.ab{position:absolute;z-index:5;left:var(--gx);bottom:clamp(70px,13svh,150px);max-width:min(640px,48vw);color:var(--perola);
+  opacity:calc(1 - var(--ip) * 2.4);translate:0 calc(var(--ip) * -40px);filter:blur(calc(var(--ip) * 8px))}
+.js:not(.intro) .ab{pointer-events:none}
+.ab-e{display:inline-flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--ouro);opacity:0;animation:abf 1s var(--ease) 1.1s both}
+.ab-e::before{content:"";width:34px;height:1px;background:currentColor}
+.ab-h{margin:20px 0 0;font-weight:700;font-size:clamp(44px,calc(4.6vw + 20px),104px);line-height:.95;letter-spacing:-.045em;text-shadow:0 4px 40px rgba(10,6,4,.7)}
+.ab-l{display:block;overflow:hidden;padding-bottom:.06em}
+.ab-l>*{display:inline-block;translate:0 110%;animation:abl 1.2s var(--ease) both}
+.ab-l:nth-child(1)>*{animation-delay:1.3s}.ab-l:nth-child(2)>*{animation-delay:1.45s}.ab-l:nth-child(3)>*{animation-delay:1.6s}
+.ab-h em{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:-.02em;background:linear-gradient(100deg,var(--ouro) 0%,#fff3dc 45%,var(--ouro) 60%,#b8894f 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:abl 1.2s var(--ease) both,abg 5s ease-in-out 2.6s infinite}
+.ab-l:nth-child(2) em{animation-delay:1.45s,2.6s}.ab-l:nth-child(3) em{animation-delay:1.6s,2.8s}
+@keyframes abl{to{translate:0 0}}
+@keyframes abf{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+@keyframes abg{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.ab-cta{position:relative;display:inline-flex;align-items:center;gap:16px;margin-top:38px;padding:10px 10px 10px 30px;border-radius:999px;overflow:hidden;isolation:isolate;
+  font-weight:700;font-size:16px;color:#20150f;text-decoration:none;background:var(--gold);box-shadow:0 18px 50px -14px color-mix(in srgb,var(--ouro) 70%,transparent),0 0 0 0 color-mix(in srgb,var(--ouro) 55%,transparent);
+  opacity:0;animation:abf 1s var(--ease) 2s both,abp 2.6s ease-out 3.2s infinite;transition:scale .4s var(--spring)}
+.ab-cta::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.65) 50%,transparent 70%);translate:-120% 0;animation:abs 3.4s ease-in-out 2.8s infinite}
+.ab-ar{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#20150f;color:var(--ouro);transition:rotate .5s var(--spring)}
+.ab-ar svg{width:16px;height:16px;animation:abd 1.6s ease-in-out infinite}
+.ab-cta:hover{scale:1.05}.ab-cta:hover .ab-ar{rotate:-90deg}
+.ab-cta:focus-visible{outline:2px solid var(--ouro);outline-offset:5px}
+@keyframes abs{0%{translate:-120% 0}45%,100%{translate:120% 0}}
+@keyframes abp{0%{box-shadow:0 18px 50px -14px color-mix(in srgb,var(--ouro) 70%,transparent),0 0 0 0 color-mix(in srgb,var(--ouro) 55%,transparent)}100%{box-shadow:0 18px 50px -14px color-mix(in srgb,var(--ouro) 70%,transparent),0 0 0 22px transparent}}
+@keyframes abd{50%{translate:0 3px}}
+.ab::before{content:"";position:absolute;z-index:-1;left:-30%;top:-30%;right:-40%;bottom:-40%;background:radial-gradient(closest-side,rgba(10,6,4,.55),transparent);pointer-events:none}
+@media(max-width:860px){.ab{max-width:none;right:var(--gx);bottom:clamp(60px,10svh,110px)}.ab-h{font-size:clamp(38px,11vw,58px)}.ab-cta{margin-top:26px;font-size:15px;padding-left:24px}.ab-ar{width:40px;height:40px}}
+@media(prefers-reduced-motion:reduce){.ab{display:none}}
+/* abertura: bem maior e centralizada */
+.ab{left:0;right:0;bottom:auto;top:58%;margin-inline:auto;max-width:min(1280px,94vw);text-align:center;translate:0 calc(-50% - var(--ip) * 40px)}
+.ab-e{justify-content:center}.ab-e::after{content:"";width:34px;height:1px;background:currentColor}
+.ab-h{font-size:clamp(52px,8.2vw,150px);line-height:.9;margin-top:24px}
+.ab-cta{margin-top:clamp(34px,4vw,56px);font-size:clamp(16px,1.25vw,20px);padding:12px 12px 12px clamp(28px,2.4vw,40px);gap:20px}
+.ab-ar{width:clamp(44px,3.6vw,56px);height:clamp(44px,3.6vw,56px)}
+.ab::before{left:-10%;right:-10%;top:-25%;bottom:-25%;background:radial-gradient(closest-side,rgba(10,6,4,.6),transparent)}
+@media(max-width:860px){.ab{top:62%;max-width:none;left:var(--gx);right:var(--gx)}.ab-h{font-size:clamp(44px,13.5vw,72px)}}
+/* abertura: mais bonita e convidativa */
+.ab-s{margin:clamp(20px,2.4vw,32px) auto 0;max-width:34ch;font-size:clamp(16px,1.35vw,21px);line-height:1.55;color:rgba(245,236,224,.82);text-wrap:balance;text-shadow:0 2px 24px rgba(10,6,4,.8);opacity:0;animation:abf 1.1s var(--ease) 1.9s both}
+.ab-cta{opacity:0;animation:abf 1s var(--ease) 2.15s both,abp 2.6s ease-out 3.2s infinite}
+.ab-m{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px;font-size:13px;letter-spacing:.08em;color:rgba(245,236,224,.6);opacity:0;animation:abf 1s var(--ease) 2.4s both}
+.ab-m i{width:7px;height:7px;border-radius:50%;background:var(--ouro);box-shadow:0 0 0 0 color-mix(in srgb,var(--ouro) 60%,transparent);animation:abv 2.2s ease-out infinite}
+@keyframes abh{50%{opacity:1;scale:1.08}}
+@keyframes abv{to{box-shadow:0 0 0 9px transparent}}
+@media(max-width:860px){.ab-s{font-size:16px;max-width:30ch}.ab-m{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.ab-s,.ab-cta,.ab-m{opacity:1;animation:none}.ab-m i{animation:none}}
+.ab-m{margin-top:clamp(26px,3vw,40px)}
+/* abertura: frase principal em destaque */
+.ab-h{margin-top:0;font-size:clamp(64px,10.6vw,196px);line-height:.88;letter-spacing:-.05em}
+.ab-s{font-size:clamp(15px,1.15vw,19px);color:rgba(245,236,224,.72);margin-top:clamp(22px,2.6vw,38px)}
+.ab-m{font-size:12px;margin-top:clamp(20px,2.4vw,32px)}
+@media(max-width:860px){.ab-h{font-size:clamp(48px,14vw,84px)}.ab-s{font-size:15px}}
+/* hero: vídeo no lugar da foto, mudo e em loop */
+.hf .hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 26%;scale:1.02;translate:0 calc(var(--hx,0) * 10%);filter:saturate(.95) contrast(1.04);pointer-events:none;animation:hfin 2.6s var(--ease) both;transform:translate3d(calc(var(--mx,0) * -14px),calc(var(--my,0) * -10px),0) scale(1.03);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+@media(max-width:860px){.hf .hv{object-position:64% 30%;animation:hfm 1.2s var(--ease) both;transform:none;translate:none}}
+@media(prefers-reduced-motion:reduce){.hf .hv{animation:none}}
+/* abertura: frase bem grande */
+.ab-h{font-size:clamp(76px,12.6vw,250px);line-height:.86}
+.ab{max-width:min(1600px,96vw)}
+@media(max-width:860px){.ab-h{font-size:clamp(52px,14.6vw,96px)}}
+/* abertura: alinhada à esquerda com o texto da hero e maior que ele */
+.ab{left:var(--gx);right:var(--gx);top:auto;bottom:clamp(64px,11svh,130px);margin:0;max-width:none;text-align:left;translate:0 calc(var(--ip) * -40px)}
+.ab-h{font-size:min(12.6vw,calc(min(100vw - 2 * var(--px), 1200px) / 6.3))}
+.ab-s{margin-left:0;margin-right:0;max-width:40ch}
+.ab-m{justify-content:flex-start}
+.ab::before{left:-8%;right:20%;top:-20%;bottom:-20%}
+@media(max-width:860px){.ab{left:var(--gx);right:var(--gx);top:auto;bottom:clamp(60px,10svh,100px)}.ab-h{font-size:clamp(52px,14.6vw,96px)}}
+.ab-h{white-space:nowrap}.ab-l>*{white-space:nowrap}
+/* abertura: caixa abraça a frase */
+.ab{right:auto;width:max-content;max-width:calc(100% - 2 * var(--gx))}
+.ab-s{max-width:min(40ch,100%)}
+.ab::before{left:-6%;right:-6%}
+@media(max-width:860px){.ab{right:auto}}
+/* abertura: frase preenchendo a área marcada (acima da linha de apoio) */
+.ab-h{font-size:clamp(60px,6.5vw,140px);line-height:.92}
+@media(max-width:860px){.ab-h{font-size:clamp(44px,12.5vw,66px)}}
+/* hero: ruído fotográfico sobre o vídeo */
+.hf .hn{position:absolute;inset:-60px;z-index:1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/220px 220px;opacity:.2;mix-blend-mode:overlay;animation:hng .45s steps(1) infinite}
+@keyframes hng{0%{transform:translate(0,0)}20%{transform:translate(-37px,21px)}40%{transform:translate(28px,-44px)}60%{transform:translate(-15px,-29px)}80%{transform:translate(41px,33px)}}
+@media(prefers-reduced-motion:reduce){.hf .hn{animation:none}}
 </style>
 </head>
 <body data-whatsapp="558892435053" data-instagram="bybianca_edit">
@@ -735,8 +936,14 @@ main>section:not(.hero){--e:0;translate:0 calc(var(--e) * -60px);scale:calc(1 - 
 
 <main>
 <section class="hero" id="inicio">
-  <div class="hf"><picture><source media="(max-width:860px)" srcset="assets/hero-foto-m.jpg"><img src="assets/hero-foto.jpg" alt="Bianca editando um vídeo à noite, na mesa dela" width="1344" height="756" fetchpriority="high"></picture><i class="smk" aria-hidden="true"></i><i class="smk" aria-hidden="true"></i><span class="fl" aria-hidden="true"><i class="halo"></i><i class="bar"></i><i class="src"></i><i class="gh"><b></b><b></b><b></b><b></b></i></span></div>
+  <div class="hf"><picture><source media="(max-width:860px)" srcset="assets/hero-foto-m.jpg"><img src="assets/hero-foto.jpg" alt="Bianca editando um vídeo à noite, na mesa dela" width="1344" height="756" fetchpriority="high"></picture><video class="hv" src="assets/hero-v4.mp4" poster="assets/hero-v4.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><i class="hn" aria-hidden="true"></i><i class="smk" aria-hidden="true"></i><i class="smk" aria-hidden="true"></i><span class="fl" aria-hidden="true"><i class="halo"></i><i class="bar"></i><i class="src"></i><i class="gh"><b></b><b></b><b></b><b></b></i></span></div>
   <svg class="grain hg" aria-hidden="true"><filter id="hgr"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#hgr)"/></svg>
+  <div class="ab" id="abertura">
+    <p class="ab-h"><span class="ab-l"><span>Você grava.</span></span><span class="ab-l"><em>Eu transformo</em></span><span class="ab-l"><em>em história.</em></span></p>
+    <p class="ab-s">Edição com alma e ritmo, pra quem quer ser lembrado. Dá o play e sente a diferença.</p>
+    <span class="ab-m"><i></i>agenda aberta para novos projetos</span>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><i></i></div>
   <div class="wrap">
     <div class="txt">
       <span class="eyb" data-r="fade">by Bianca edit, edição com intenção</span>
@@ -749,7 +956,7 @@ main>section:not(.hero){--e:0;translate:0 calc(var(--e) * -60px);scale:calc(1 - 
     </div>
   </div>
 </section>
-<div class="mq" aria-label="O que eu edito: Reels, YouTube, vídeos de marca, animação e motion"><div class="mq-t" aria-hidden="true"><span>Reels</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12 16.4 12.8 12.8 16.4 12 24 11.2 16.4 7.6 12.8 0 12 7.6 11.2 11.2 7.6 12 0Z" fill="currentColor"/></svg></b><span>YouTube</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12 16.4 12.8 12.8 16.4 12 24 11.2 16.4 7.6 12.8 0 12 7.6 11.2 11.2 7.6 12 0Z" fill="currentColor"/></svg></b><span>Vídeos de marca</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12 16.4 12.8 12.8 16.4 12 24 11.2 16.4 7.6 12.8 0 12 7.6 11.2 11.2 7.6 12 0Z" fill="currentColor"/></svg></b><span>Animação</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12 16.4 12.8 12.8 16.4 12 24 11.2 16.4 7.6 12.8 0 12 7.6 11.2 11.2 7.6 12 0Z" fill="currentColor"/></svg></b><span>Motion</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12 16.4 12.8 12.8 16.4 12 24 11.2 16.4 7.6 12.8 0 12 7.6 11.2 11.2 7.6 12 0Z" fill="currentColor"/></svg></b><span>Edição com intenção</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12 16.4 12.8 12.8 16.4 12 24 11.2 16.4 7.6 12.8 0 12 7.6 11.2 11.2 7.6 12 0Z" fill="currentColor"/></svg></b><span>Reels</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12 16.4 12.8 12.8 16.4 12 24 11.2 16.4 7.6 12.8 0 12 7.6 11.2 11.2 7.6 12 0Z" fill="currentColor"/></svg></b><span>YouTube</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12 16.4 12.8 12.8 16.4 12 24 11.2 16.4 7.6 12.8 0 12 7.6 11.2 11.2 7.6 12 0Z" fill="currentColor"/></svg></b><span>Vídeos de marca</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12 16.4 12.8 12.8 16.4 12 24 11.2 16.4 7.6 12.8 0 12 7.6 11.2 11.2 7.6 12 0Z" fill="currentColor"/></svg></b><span>Animação</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12 16.4 12.8 12.8 16.4 12 24 11.2 16.4 7.6 12.8 0 12 7.6 11.2 11.2 7.6 12 0Z" fill="currentColor"/></svg></b><span>Motion</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12 16.4 12.8 12.8 16.4 12 24 11.2 16.4 7.6 12.8 0 12 7.6 11.2 11.2 7.6 12 0Z" fill="currentColor"/></svg></b><span>Edição com intenção</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12 16.4 12.8 12.8 16.4 12 24 11.2 16.4 7.6 12.8 0 12 7.6 11.2 11.2 7.6 12 0Z" fill="currentColor"/></svg></b><span>Reels</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12 16.4 12.8 12.8 16.4 12 24 11.2 16.4 7.6 12.8 0 12 7.6 11.2 11.2 7.6 12 0Z" fill="currentColor"/></svg></b><span>YouTube</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12 16.4 12.8 12.8 16.4 12 24 11.2 16.4 7.6 12.8 0 12 7.6 11.2 11.2 7.6 12 0Z" fill="currentColor"/></svg></b><span>Vídeos de marca</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12 16.4 12.8 12.8 16.4 12 24 11.2 16.4 7.6 12.8 0 12 7.6 11.2 11.2 7.6 12 0Z" fill="currentColor"/></svg></b><span>Animação</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12 16.4 12.8 12.8 16.4 12 24 11.2 16.4 7.6 12.8 0 12 7.6 11.2 11.2 7.6 12 0Z" fill="currentColor"/></svg></b><span>Motion</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12 16.4 12.8 12.8 16.4 12 24 11.2 16.4 7.6 12.8 0 12 7.6 11.2 11.2 7.6 12 0Z" fill="currentColor"/></svg></b><span>Edição com intenção</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12 16.4 12.8 12.8 16.4 12 24 11.2 16.4 7.6 12.8 0 12 7.6 11.2 11.2 7.6 12 0Z" fill="currentColor"/></svg></b></div></div>
+<div class="mq" aria-label="O que eu edito: Reels, YouTube, vídeos de marca, animação, motion e vídeos com storytelling"><div class="mq-t" aria-hidden="true"><span>Reels</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12 16.4 12.8 12.8 16.4 12 24 11.2 16.4 7.6 12.8 0 12 7.6 11.2 11.2 7.6 12 0Z" fill="currentColor"/></svg></b><span>YouTube</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12 16.4 12.8 12.8 16.4 12 24 11.2 16.4 7.6 12.8 0 12 7.6 11.2 11.2 7.6 12 0Z" fill="currentColor"/></svg></b><span>Vídeos de marca</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12 16.4 12.8 12.8 16.4 12 24 11.2 16.4 7.6 12.8 0 12 7.6 11.2 11.2 7.6 12 0Z" fill="currentColor"/></svg></b><span>Animação</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12 16.4 12.8 12.8 16.4 12 24 11.2 16.4 7.6 12.8 0 12 7.6 11.2 11.2 7.6 12 0Z" fill="currentColor"/></svg></b><span>Vídeos com storytelling</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12 16.4 12.8 12.8 16.4 12 24 11.2 16.4 7.6 12.8 0 12 7.6 11.2 11.2 7.6 12 0Z" fill="currentColor"/></svg></b><span>Motion</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12 16.4 12.8 12.8 16.4 12 24 11.2 16.4 7.6 12.8 0 12 7.6 11.2 11.2 7.6 12 0Z" fill="currentColor"/></svg></b><span>Edição com intenção</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12 16.4 12.8 12.8 16.4 12 24 11.2 16.4 7.6 12.8 0 12 7.6 11.2 11.2 7.6 12 0Z" fill="currentColor"/></svg></b><span>Reels</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12 16.4 12.8 12.8 16.4 12 24 11.2 16.4 7.6 12.8 0 12 7.6 11.2 11.2 7.6 12 0Z" fill="currentColor"/></svg></b><span>YouTube</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12 16.4 12.8 12.8 16.4 12 24 11.2 16.4 7.6 12.8 0 12 7.6 11.2 11.2 7.6 12 0Z" fill="currentColor"/></svg></b><span>Vídeos de marca</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12 16.4 12.8 12.8 16.4 12 24 11.2 16.4 7.6 12.8 0 12 7.6 11.2 11.2 7.6 12 0Z" fill="currentColor"/></svg></b><span>Animação</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12 16.4 12.8 12.8 16.4 12 24 11.2 16.4 7.6 12.8 0 12 7.6 11.2 11.2 7.6 12 0Z" fill="currentColor"/></svg></b><span>Vídeos com storytelling</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12 16.4 12.8 12.8 16.4 12 24 11.2 16.4 7.6 12.8 0 12 7.6 11.2 11.2 7.6 12 0Z" fill="currentColor"/></svg></b><span>Motion</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12 16.4 12.8 12.8 16.4 12 24 11.2 16.4 7.6 12.8 0 12 7.6 11.2 11.2 7.6 12 0Z" fill="currentColor"/></svg></b><span>Edição com intenção</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12 16.4 12.8 12.8 16.4 12 24 11.2 16.4 7.6 12.8 0 12 7.6 11.2 11.2 7.6 12 0Z" fill="currentColor"/></svg></b><span>Reels</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12 16.4 12.8 12.8 16.4 12 24 11.2 16.4 7.6 12.8 0 12 7.6 11.2 11.2 7.6 12 0Z" fill="currentColor"/></svg></b><span>YouTube</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12 16.4 12.8 12.8 16.4 12 24 11.2 16.4 7.6 12.8 0 12 7.6 11.2 11.2 7.6 12 0Z" fill="currentColor"/></svg></b><span>Vídeos de marca</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12 16.4 12.8 12.8 16.4 12 24 11.2 16.4 7.6 12.8 0 12 7.6 11.2 11.2 7.6 12 0Z" fill="currentColor"/></svg></b><span>Animação</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12 16.4 12.8 12.8 16.4 12 24 11.2 16.4 7.6 12.8 0 12 7.6 11.2 11.2 7.6 12 0Z" fill="currentColor"/></svg></b><span>Vídeos com storytelling</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12 16.4 12.8 12.8 16.4 12 24 11.2 16.4 7.6 12.8 0 12 7.6 11.2 11.2 7.6 12 0Z" fill="currentColor"/></svg></b><span>Motion</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12 16.4 12.8 12.8 16.4 12 24 11.2 16.4 7.6 12.8 0 12 7.6 11.2 11.2 7.6 12 0Z" fill="currentColor"/></svg></b><span>Edição com intenção</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.6 16.4 11.2 24 12 16.4 12.8 12.8 16.4 12 24 11.2 16.4 7.6 12.8 0 12 7.6 11.2 11.2 7.6 12 0Z" fill="currentColor"/></svg></b></div></div>
 
 <section class="dor" aria-labelledby="t-dor">
   <span class="chap" data-r="lab"><b>01</b>o problema<i></i></span>
@@ -813,7 +1020,7 @@ main>section:not(.hero){--e:0;translate:0 calc(var(--e) * -60px);scale:calc(1 - 
   </div>
   <div class="cf" id="cf" data-clip role="region" aria-roledescription="carrossel" aria-label="Trabalhos">
     <div class="cf-amb" aria-hidden="true"></div>
-    <button class="cfc" type="button" data-src="assets/trab-pavlov.mp4" data-poster="assets/trab-pavlov.jpg" data-title="O cão de Pavlov" data-cursor="assistir" aria-label="O cão de Pavlov, 3D. Abrir em tela cheia"><video src="assets/trab-pavlov.mp4" poster="assets/trab-pavlov.jpg" muted loop playsinline preload="metadata" aria-hidden="true" data-snd></video><span class="bd">3D</span><span class="pl" aria-hidden="true"><svg width="18" height="20" viewBox="0 0 16 18"><path d="M2 1.5v15L15 9z" fill="#140C09"/></svg></span><span class="ti"><b>O cão de Pavlov</b><span><i>3D</i><i>Storytelling</i></span></span></button><button class="cfc" type="button" data-src="assets/trab-podcast.mp4" data-poster="assets/trab-podcast.jpg" data-title="Corte que prende" data-cursor="assistir" aria-label="Corte que prende, Podcast. Abrir em tela cheia"><video src="assets/trab-podcast.mp4" poster="assets/trab-podcast.jpg" muted loop playsinline preload="metadata" aria-hidden="true" data-snd></video><span class="bd">Podcast</span><span class="pl" aria-hidden="true"><svg width="18" height="20" viewBox="0 0 16 18"><path d="M2 1.5v15L15 9z" fill="#140C09"/></svg></span><span class="ti"><b>Corte que prende</b><span><i>Podcast</i><i>Cortes</i></span></span></button><button class="cfc" type="button" data-src="assets/trab-clarice.mp4" data-poster="assets/trab-clarice.jpg" data-title="Clarice Lispector" data-cursor="assistir" aria-label="Clarice Lispector, Animação. Abrir em tela cheia"><video src="assets/trab-clarice.mp4" poster="assets/trab-clarice.jpg" muted loop playsinline preload="metadata" aria-hidden="true" data-snd></video><span class="bd">Animação</span><span class="pl" aria-hidden="true"><svg width="18" height="20" viewBox="0 0 16 18"><path d="M2 1.5v15L15 9z" fill="#140C09"/></svg></span><span class="ti"><b>Clarice Lispector</b><span><i>Animação</i><i>Literatura</i></span></span></button><button class="cfc" type="button" data-src="assets/trab-nivo.mp4" data-poster="assets/trab-nivo.jpg" data-title="NIVO Espacial" data-cursor="assistir" aria-label="NIVO Espacial, Marca. Abrir em tela cheia"><video src="assets/trab-nivo.mp4" poster="assets/trab-nivo.jpg" muted loop playsinline preload="metadata" aria-hidden="true" data-snd></video><span class="bd">Marca</span><span class="pl" aria-hidden="true"><svg width="18" height="20" viewBox="0 0 16 18"><path d="M2 1.5v15L15 9z" fill="#140C09"/></svg></span><span class="ti"><b>NIVO Espacial</b><span><i>Marca</i><i>Motion</i></span></span></button><button class="cfc" type="button" data-src="assets/trab-convite.mp4" data-poster="assets/trab-convite.jpg" data-title="O convite" data-cursor="assistir" aria-label="O convite, Cinematográfico. Abrir em tela cheia"><video src="assets/trab-convite.mp4" poster="assets/trab-convite.jpg" muted loop playsinline preload="metadata" aria-hidden="true" data-snd></video><span class="bd">Cinematográfico</span><span class="pl" aria-hidden="true"><svg width="18" height="20" viewBox="0 0 16 18"><path d="M2 1.5v15L15 9z" fill="#140C09"/></svg></span><span class="ti"><b>O convite</b><span><i>Cinematográfico</i><i>Storytelling</i></span></span></button><button class="cfc" type="button" data-src="assets/trab-carta.mp4" data-poster="assets/trab-carta.jpg" data-title="A carta" data-cursor="assistir" aria-label="A carta, Animação. Abrir em tela cheia"><video src="assets/trab-carta.mp4" poster="assets/trab-carta.jpg" muted loop playsinline preload="metadata" aria-hidden="true" data-snd></video><span class="bd">Animação</span><span class="pl" aria-hidden="true"><svg width="18" height="20" viewBox="0 0 16 18"><path d="M2 1.5v15L15 9z" fill="#140C09"/></svg></span><span class="ti"><b>A carta</b><span><i>Animação</i><i>Narrativa</i></span></span></button><button class="cfc" type="button" data-src="assets/trab-pavlov.mp4" data-poster="assets/trab-pavlov.jpg" data-title="O cão de Pavlov" data-cursor="assistir" aria-label="O cão de Pavlov, 3D. Abrir em tela cheia"><video src="assets/trab-pavlov.mp4" poster="assets/trab-pavlov.jpg" muted loop playsinline preload="metadata" aria-hidden="true" data-snd></video><span class="bd">3D</span><span class="pl" aria-hidden="true"><svg width="18" height="20" viewBox="0 0 16 18"><path d="M2 1.5v15L15 9z" fill="#140C09"/></svg></span><span class="ti"><b>O cão de Pavlov</b><span><i>3D</i><i>Storytelling</i></span></span></button><button class="cfc" type="button" data-src="assets/trab-podcast.mp4" data-poster="assets/trab-podcast.jpg" data-title="Corte que prende" data-cursor="assistir" aria-label="Corte que prende, Podcast. Abrir em tela cheia"><video src="assets/trab-podcast.mp4" poster="assets/trab-podcast.jpg" muted loop playsinline preload="metadata" aria-hidden="true" data-snd></video><span class="bd">Podcast</span><span class="pl" aria-hidden="true"><svg width="18" height="20" viewBox="0 0 16 18"><path d="M2 1.5v15L15 9z" fill="#140C09"/></svg></span><span class="ti"><b>Corte que prende</b><span><i>Podcast</i><i>Cortes</i></span></span></button><button class="cfc" type="button" data-src="assets/trab-clarice.mp4" data-poster="assets/trab-clarice.jpg" data-title="Clarice Lispector" data-cursor="assistir" aria-label="Clarice Lispector, Animação. Abrir em tela cheia"><video src="assets/trab-clarice.mp4" poster="assets/trab-clarice.jpg" muted loop playsinline preload="metadata" aria-hidden="true" data-snd></video><span class="bd">Animação</span><span class="pl" aria-hidden="true"><svg width="18" height="20" viewBox="0 0 16 18"><path d="M2 1.5v15L15 9z" fill="#140C09"/></svg></span><span class="ti"><b>Clarice Lispector</b><span><i>Animação</i><i>Literatura</i></span></span></button><button class="cfc" type="button" data-src="assets/trab-nivo.mp4" data-poster="assets/trab-nivo.jpg" data-title="NIVO Espacial" data-cursor="assistir" aria-label="NIVO Espacial, Marca. Abrir em tela cheia"><video src="assets/trab-nivo.mp4" poster="assets/trab-nivo.jpg" muted loop playsinline preload="metadata" aria-hidden="true" data-snd></video><span class="bd">Marca</span><span class="pl" aria-hidden="true"><svg width="18" height="20" viewBox="0 0 16 18"><path d="M2 1.5v15L15 9z" fill="#140C09"/></svg></span><span class="ti"><b>NIVO Espacial</b><span><i>Marca</i><i>Motion</i></span></span></button><button class="cfc" type="button" data-src="assets/trab-convite.mp4" data-poster="assets/trab-convite.jpg" data-title="O convite" data-cursor="assistir" aria-label="O convite, Cinematográfico. Abrir em tela cheia"><video src="assets/trab-convite.mp4" poster="assets/trab-convite.jpg" muted loop playsinline preload="metadata" aria-hidden="true" data-snd></video><span class="bd">Cinematográfico</span><span class="pl" aria-hidden="true"><svg width="18" height="20" viewBox="0 0 16 18"><path d="M2 1.5v15L15 9z" fill="#140C09"/></svg></span><span class="ti"><b>O convite</b><span><i>Cinematográfico</i><i>Storytelling</i></span></span></button><button class="cfc" type="button" data-src="assets/trab-carta.mp4" data-poster="assets/trab-carta.jpg" data-title="A carta" data-cursor="assistir" aria-label="A carta, Animação. Abrir em tela cheia"><video src="assets/trab-carta.mp4" poster="assets/trab-carta.jpg" muted loop playsinline preload="metadata" aria-hidden="true" data-snd></video><span class="bd">Animação</span><span class="pl" aria-hidden="true"><svg width="18" height="20" viewBox="0 0 16 18"><path d="M2 1.5v15L15 9z" fill="#140C09"/></svg></span><span class="ti"><b>A carta</b><span><i>Animação</i><i>Narrativa</i></span></span></button>
+    <button class="cfc" type="button" data-src="assets/trab-pavlov2.mp4" data-poster="assets/trab-pavlov2.jpg" data-title="O cão de Pavlov" data-cursor="assistir" aria-label="O cão de Pavlov, 3D. Abrir em tela cheia"><video src="assets/trab-pavlov2.mp4" poster="assets/trab-pavlov2.jpg" muted loop playsinline preload="metadata" aria-hidden="true" data-snd></video><span class="bd">3D</span><span class="pl" aria-hidden="true"><svg width="18" height="20" viewBox="0 0 16 18"><path d="M2 1.5v15L15 9z" fill="#140C09"/></svg></span><span class="ti"><b>O cão de Pavlov</b><span><i>3D</i><i>Storytelling</i></span></span></button><button class="cfc" type="button" data-src="assets/trab-podcast.mp4" data-poster="assets/trab-podcast.jpg" data-title="Corte que prende" data-cursor="assistir" aria-label="Corte que prende, Podcast. Abrir em tela cheia"><video src="assets/trab-podcast.mp4" poster="assets/trab-podcast.jpg" muted loop playsinline preload="metadata" aria-hidden="true" data-snd></video><span class="bd">Podcast</span><span class="pl" aria-hidden="true"><svg width="18" height="20" viewBox="0 0 16 18"><path d="M2 1.5v15L15 9z" fill="#140C09"/></svg></span><span class="ti"><b>Corte que prende</b><span><i>Podcast</i><i>Cortes</i></span></span></button><button class="cfc" type="button" data-src="assets/trab-carta.mp4" data-poster="assets/trab-carta.jpg" data-title="A carta" data-cursor="assistir" aria-label="A carta, Animação. Abrir em tela cheia"><video src="assets/trab-carta.mp4" poster="assets/trab-carta.jpg" muted loop playsinline preload="metadata" aria-hidden="true" data-snd></video><span class="bd">Animação</span><span class="pl" aria-hidden="true"><svg width="18" height="20" viewBox="0 0 16 18"><path d="M2 1.5v15L15 9z" fill="#140C09"/></svg></span><span class="ti"><b>A carta</b><span><i>Animação</i><i>Narrativa</i></span></span></button><button class="cfc" type="button" data-src="assets/trab-nivo.mp4" data-poster="assets/trab-nivo.jpg" data-title="NIVO Espacial" data-cursor="assistir" aria-label="NIVO Espacial, Marca. Abrir em tela cheia"><video src="assets/trab-nivo.mp4" poster="assets/trab-nivo.jpg" muted loop playsinline preload="metadata" aria-hidden="true" data-snd></video><span class="bd">Marca</span><span class="pl" aria-hidden="true"><svg width="18" height="20" viewBox="0 0 16 18"><path d="M2 1.5v15L15 9z" fill="#140C09"/></svg></span><span class="ti"><b>NIVO Espacial</b><span><i>Marca</i><i>Motion</i></span></span></button><button class="cfc" type="button" data-src="assets/trab-pavlov2.mp4" data-poster="assets/trab-pavlov2.jpg" data-title="O cão de Pavlov" data-cursor="assistir" aria-label="O cão de Pavlov, 3D. Abrir em tela cheia"><video src="assets/trab-pavlov2.mp4" poster="assets/trab-pavlov2.jpg" muted loop playsinline preload="metadata" aria-hidden="true" data-snd></video><span class="bd">3D</span><span class="pl" aria-hidden="true"><svg width="18" height="20" viewBox="0 0 16 18"><path d="M2 1.5v15L15 9z" fill="#140C09"/></svg></span><span class="ti"><b>O cão de Pavlov</b><span><i>3D</i><i>Storytelling</i></span></span></button><button class="cfc" type="button" data-src="assets/trab-podcast.mp4" data-poster="assets/trab-podcast.jpg" data-title="Corte que prende" data-cursor="assistir" aria-label="Corte que prende, Podcast. Abrir em tela cheia"><video src="assets/trab-podcast.mp4" poster="assets/trab-podcast.jpg" muted loop playsinline preload="metadata" aria-hidden="true" data-snd></video><span class="bd">Podcast</span><span class="pl" aria-hidden="true"><svg width="18" height="20" viewBox="0 0 16 18"><path d="M2 1.5v15L15 9z" fill="#140C09"/></svg></span><span class="ti"><b>Corte que prende</b><span><i>Podcast</i><i>Cortes</i></span></span></button><button class="cfc" type="button" data-src="assets/trab-carta.mp4" data-poster="assets/trab-carta.jpg" data-title="A carta" data-cursor="assistir" aria-label="A carta, Animação. Abrir em tela cheia"><video src="assets/trab-carta.mp4" poster="assets/trab-carta.jpg" muted loop playsinline preload="metadata" aria-hidden="true" data-snd></video><span class="bd">Animação</span><span class="pl" aria-hidden="true"><svg width="18" height="20" viewBox="0 0 16 18"><path d="M2 1.5v15L15 9z" fill="#140C09"/></svg></span><span class="ti"><b>A carta</b><span><i>Animação</i><i>Narrativa</i></span></span></button><button class="cfc" type="button" data-src="assets/trab-nivo.mp4" data-poster="assets/trab-nivo.jpg" data-title="NIVO Espacial" data-cursor="assistir" aria-label="NIVO Espacial, Marca. Abrir em tela cheia"><video src="assets/trab-nivo.mp4" poster="assets/trab-nivo.jpg" muted loop playsinline preload="metadata" aria-hidden="true" data-snd></video><span class="bd">Marca</span><span class="pl" aria-hidden="true"><svg width="18" height="20" viewBox="0 0 16 18"><path d="M2 1.5v15L15 9z" fill="#140C09"/></svg></span><span class="ti"><b>NIVO Espacial</b><span><i>Marca</i><i>Motion</i></span></span></button>
   </div>
   <div class="cf-dots" role="tablist" aria-label="Escolher trabalho"></div>
 </section>
@@ -825,6 +1032,7 @@ main>section:not(.hero){--e:0;translate:0 calc(var(--e) * -60px);scale:calc(1 - 
 </section>
 
 <section class="sobre" id="sobre" aria-labelledby="t-sobre">
+  <div class="gls" aria-hidden="true"><div class="gl g1 fd" style="--k:0"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 7.9 20 20M8.1 16.1 20 4"/></svg></div><div class="gl g2" style="--k:1"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" class="f"/></svg></div><div class="gl g4 fd" style="--k:3"><i class="wv"><b style="--h:30"></b><b style="--h:70"></b><b style="--h:45"></b><b style="--h:90"></b><b style="--h:55"></b><b style="--h:80"></b><b style="--h:35"></b><b style="--h:65"></b><b style="--h:40"></b><b style="--h:75"></b><b style="--h:50"></b><b style="--h:25"></b></i></div><div class="gl g5" style="--k:4"><i class="tl"><b style="--w:34%"></b><b style="--w:22%"></b><b style="--w:28%"></b><em></em></i></div></div><div class="ntf" aria-hidden="true"><div class="nt n1" style="--k:0"><span class="nt-i"><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M3 2v14l12-7z" fill="currentColor"/></svg></span><span class="nt-b"><span class="nt-h"><b>Render finalizado</b><i>agora</i></span><span class="nt-t">Seu vídeo está pronto pra postar.</span></span></div><div class="nt n2 fd" style="--k:1"><span class="nt-i"><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M3 2v14l12-7z" fill="currentColor"/></svg></span><span class="nt-b"><span class="nt-h"><b>Retenção</b><i>agora</i></span><span class="nt-t">Assistiram até o fim.</span></span></div><div class="nt n5" style="--k:4"><span class="nt-i"><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M3 2v14l12-7z" fill="currentColor"/></svg></span><span class="nt-b"><span class="nt-h"><b>by Bianca edit</b><i>agora</i></span><span class="nt-t">Você grava. Eu edito.</span></span></div></div>
   <div class="soft" aria-hidden="true" data-par="0.08"><i class="g1"></i><i class="g2"></i><i class="g3"></i></div>
   <div class="wrap">
     <div class="fig" data-par="-0.05"><div data-r="drop">
@@ -1243,6 +1451,20 @@ const openPlayer = b => {
   lv.play().catch(() => {}); $('.x', lb).focus(); S.whoosh();
 };
 
+/* ---- abertura: só a foto; o resto aparece com o scroll ---- */
+{
+  const R = document.documentElement, top = $('.top');
+  const set = () => {
+    const ip = reduce ? 1 : Math.min(1, Math.max(0, scrollY / (innerHeight * .38)));
+    R.style.setProperty('--ip', ip.toFixed(3));
+    R.classList.toggle('intro', ip < .45);
+    if (top) R.style.setProperty('--hh', top.offsetHeight + 'px');
+  };
+  addEventListener('scroll', set, { passive: true });
+  addEventListener('resize', set);
+  set();
+}
+
 /* ---- vitrine de trabalhos (3 vídeos) ---- */
 {
   const vit = $('.vit');
@@ -1273,6 +1495,73 @@ const openPlayer = b => {
     });
   }
 }
+
+/* ---- seção 6: notificações e vidros nos pontos da proporção áurea, longe do texto e do rosto ---- */
+{
+  const sec = $('.sobre');
+  if (sec && $('.gls', sec) && $('.ntf', sec)) {
+    const PHI = [.146, .236, .382, .5, .618, .764, .854];   // linhas áureas (1/φ³, 1/φ², 1/φ, centro, 1-1/φ, ...)
+    const items = [...$$('.ntf .nt', sec), ...$$('.gls .gl', sec)];
+    const hit = (a, b) => a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t;
+    const grow = (r, m) => ({ l: r.l - m, t: r.t - m, r: r.r + m, b: r.b + m });
+    const place = () => {
+      const W0 = sec.offsetWidth; if (!W0) return;
+      // caixa de layout (sem as animações de entrada), relativa à seção
+      const box = el => { let x = 0, y = 0, n = el; while (n && n !== sec) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; } return { l: x, t: y, r: x + el.offsetWidth, b: y + el.offsetHeight }; };
+      const txt = $('.txt', sec), cor = $('.corte', sec);
+      const block = [];
+      if (txt) block.push(grow(box(txt), 36));          // nada encosta no texto
+      let photo = null;
+      if (cor) {
+        const c = box(cor), cw = c.r - c.l, ch = c.b - c.t, k = 1.18;   // a foto tem scale(1.18) com origem 50% 85%
+        const R = { l: c.l + cw * .5 * (1 - k), r: c.l + cw * .5 + cw * .5 * k, t: c.t + ch * .85 * (1 - k), b: c.t + ch * .85 + ch * .15 * k };
+        const w = R.r - R.l, h = R.b - R.t;
+        photo = R;
+        block.push(grow({ l: R.l + w * .26, r: R.l + w * .7, t: R.t - 20, b: R.t + h * .52 }, 24)); // rosto e cabelo
+      }
+      const W = sec.offsetWidth, H = sec.offsetHeight, pad = 14, used = [];
+      const pts = []; PHI.forEach(x => PHI.forEach(y => pts.push([x * W, y * H])));
+      items.forEach(el => {
+        el.style.visibility = '';
+        if (getComputedStyle(el).display === 'none') return;
+        const w = el.offsetWidth, h = el.offsetHeight;
+        let best = null, bestScore = -1;
+        for (const [cx, cy] of pts) {
+          const r = { l: cx - w / 2, t: cy - h / 2, r: cx + w / 2, b: cy + h / 2 };
+          if (r.l < pad || r.t < pad || r.r > W - pad || r.b > H - pad) continue;
+          const g = grow(r, 14);                       // folga pro balanço da animação
+          if (block.some(b => hit(g, b))) continue;
+          if (used.some(u => hit(grow(r, 22), u))) continue;
+          // espalhar: mais longe dos que já foram colocados; fora da foto vale mais
+          let d = Math.min(W, H);
+          used.forEach(u => { d = Math.min(d, Math.hypot(cx - (u.l + u.r) / 2, cy - (u.t + u.b) / 2)); });
+          const score = d * (photo && hit(r, photo) ? .55 : 1);
+          if (score > bestScore) { bestScore = score; best = r; }
+        }
+        if (!best) { el.style.visibility = 'hidden'; return; }
+        used.push(best);
+        el.style.left = best.l + 'px'; el.style.top = best.t + 'px'; el.style.right = 'auto'; el.style.bottom = 'auto';
+      });
+    };
+    let raf = 0; const again = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(place); };
+    addEventListener('resize', again);
+    addEventListener('load', again);
+    const im = $('.corte img', sec); if (im && !im.complete) im.addEventListener('load', again);
+    document.fonts && document.fonts.ready && document.fonts.ready.then(again);
+    new IntersectionObserver(es => es.forEach(e => e.isIntersecting && again()), { rootMargin: '200px' }).observe(sec);
+    again();
+  }
+}
+
+/* ---- hero: vídeo em loop ---- */
+(() => {
+  const v = document.querySelector('.hf .hv'); if (!v) return;
+  v.muted = true; v.defaultMuted = true;
+  const play = () => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+  play();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) play(); });
+  ['touchstart','pointerdown','scroll'].forEach(e => addEventListener(e, play, { once: true, passive: true }));
+})();
 
 /* ---- carrossel 3D de trabalhos ---- */
 if (document.getElementById('cf')) {
